@@ -1,0 +1,122 @@
+
+#******************** Settings ************************
+
+*** Settings ***
+
+# TODO: Write Documentation e.g. User Registration Test scenario with verification, valid and invalid credentials.
+
+Documentation	
+
+# TODO: Write Precondition, Postcondition, Tags
+
+Pre Condition  Open Browser and access https://gitlab.com/users/sign_up
+Post Condition  Close all browsers
+Tags  Registration, Sign_up
+
+#******************* Common Variables ********************
+
+*** Variables ***
+
+# NOTE: Please Remove your login credential before uploading Assignments
+
+The Registration field variables are the following:
+
+RegisterUrl = https://gitlab.com/users/sign_up
+First_Name = Lawin
+Last_Name = Khalil
+Username = LKL-CPU 
+Username_2 = LKL-CPU2
+Email = **************** (This is a valid email which is hidden due to security reasons).
+Email_2 = john.wick@gmail.com
+Password = ******** (This is a valid credential which is hidden due to security reasons. The password uses 8 characters) 
+Empty = 
+Invalid_Email = Lawk2@
+Existing_Username = LKL-CPU
+
+#******************** Test Cases *************************
+
+*** Test Case ***
+
+# TODO: Write Positive and Negative Test Cases and Test Process steps (Think about possible test cases)
+
+# Positive Tests
+
+## Registering a User with a Valid Username and Password
+
+Step 1: Navigate to Sign Up page  RegisterUrl
+Step 2: Input First name  First_Name
+Step 3: Input Last name  Last_Name
+Step 4: Input Username  Username
+Step 5: Input Email  Email
+Step 6: Input Password  Password
+Step 7: Submit Registration Form by clicking "Continue"
+Step 8: Verification of email
+Step 9: Welcome to GitLab page displayed
+
+# Negative Tests 
+
+## Sign Up with Existing Username
+
+Step 1: Navigate to Sign Up page  RegisterUrl
+Step 2: Input First name  First_Name
+Step 3: Input Last name  Last_Name
+Step 4: Input Username  Existing_Username (Note: Inputing existing username displays "Username is already taken")
+Step 5: Input Email  Email
+Step 6: Input Password  Password
+Step 7: Submit Registration Form by clicking "Continue"
+Step 8: Verify error message stating Email has already been taken
+Step 9: Verify error message stating Username has already been taken
+
+Note: After clicking continue, the following errors were displayed:
+	"2 errors prohibited this user from being saved:
+	 Email has already been taken
+	 Username has already been taken"
+
+## Register User with Empty Password
+
+Step 1: Navigate to Sign Up page  RegisterUrl
+Step 2: Input First name  First_Name
+Step 3: Input Last name  Last_Name
+Step 4: Input Username  Username_2 
+Step 5: Input Email  Email_2
+Step 6: Input Password  Empty
+Step 7: Submit Registration Form by clicking "Continue"
+Step 8: Verify Error Message Highlighting Password Criteria Text to Red Color
+
+Note: Leaving password field empty causes the changes where the required password 
+criteria text turns to red color and dotted list symbol switches to red cross.
+This visually highlights or indicates that a password input is required. 
+However, no error message in text is displayed when leaving password field empty.
+
+## Register User with Invalid Email
+
+Step 1: Navigate to Sign Up page  RegisterUrl
+Step 2: Input First name  First_Name
+Step 3: Input Last name  Last_Name
+Step 4: Input Username  Username_2
+Step 5: Input Email  Invalid_Email
+Step 6: Input Password  Password
+Step 7: Submit Registration Form by clicking "Continue"
+Step 8: Verify error message displaying to "Please provide a valid email address." for invalid email inputs.
+
+Note: When registering a new user, inputing an invalid email address
+displays an error message saying "Please provide a valid email address."
+
+## Register User without Recaptcha
+
+Step 1: Navigate to Sign Up page  RegisterUrl
+Step 2: Input First name  First_Name
+Step 3: Input Last name  Last_Name
+Step 4: Input Username  Username_2
+Step 5: Input Email  Email_2
+Step 6: Input Password  Password
+Step 7: Submit Registration Form by clicking "Continue"
+Step 8: There is no Recaptcha verification process 
+
+Note: When registering a new user, the processes do not guide you to
+a Recaptcha. This is lacking from GitLab's sign up or then it is automatically
+verified. 
+
+
+
+

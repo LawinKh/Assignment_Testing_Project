@@ -1,0 +1,101 @@
+
+#******************** Settings ************************
+
+*** Settings ***
+Documentation	Issue Test scenario. CRUD Operation: Create, Read, Update, Delete
+
+# TODO: Write Precondition and Postcondition, Tags 
+
+Pre Condition	Open Browser, User Must Be Logged In, Project Must Be Created By The User Before
+Post Condition	Log out of GitLab, Close All Browsers
+Tags	Issue, CRUD, Issue-Test-Scenario
+
+#******************* Common Variables ********************
+
+
+*** Variables ***
+
+# NOTE: Please Remove your login credential before uploading Assignments
+
+Project_Slug = software-testing
+Group_Slug = testuser_automation123
+IssueUrl = https://gitlab.com/LKL-CPU/software-testing/-/issues
+Issue_Title = First test issue
+Issue_Description = This is a test issue for software testing
+Updated_Issue_Title = Updated test issue
+Second_Issue_Title = Updated test issue
+Issue_Type = Issue
+Assignee = Myself
+Empty = 
+
+#******************** Test Cases *************************
+
+*** Test Case ***
+
+# TODO: Write Positive Test Cases and Test Process steps
+
+# Positive Test examples are below write test process steps for each below test case
+
+## Create issue
+		Navigate to issue page URL  IssueUrl  
+		Click "Select project to create issue" 
+		Select project  Project_Slug
+		Input issue title  Issue_Title
+		Input issue description  Issue_Description 
+		Assign yourself  Assignee
+		Input issue type  Issue_Type
+		Click create issue
+		Verify message of issue creation. 
+			Note: Message of issue creation appears as "Issue Created" and is viewable in the "Issues" section
+
+## Update name of issue
+		Navigate to issue page URL  IssueUrl  
+		Click Edit 
+		Update Title by inputing  Updated_Issue_Title
+		Click save changes
+		Verify issue title is updated
+
+## Create second issue with previous updated name
+		Navigate to issue page URL  IssueUrl  
+		Click new item 
+		Input issue type  Issue_Type
+		Input second issue title  Second_Issue_Title
+		Input issue description  Issue_Description 
+		Assign yourself  Assignee
+		Click create issue
+		Verify message of issue creation. 
+		Verify Issue Title Is Displayed  Updated_Issue_Title
+			Note: Message of issue creation appears as "Issue Created" and is viewable in the "Issues" section. It is possible to create a second issue with the previusly updated name i.e. duplicates are possible.
+
+## Delete first issue
+		Navigate to issue page URL  IssueUrl  
+		Click 3 dots near edit 
+		Input issue type  Issue_Type
+		Input Title by inputing  Updated_Issue_Title
+		Input issue description  Issue_Description 
+		Assign yourself  Assignee
+		Click create issue
+		Verify message of issue creation. 
+		Verify Issue Title Is Displayed  Updated_Issue_Title
+
+
+Delete first issue
+		Navigate to issue page URL  IssueUrl  
+		Click 3 dots found near the "Mark as done" button or checkmark
+		Click Delete Issue
+		Click again Delete Issue on the pop up message 
+		Verify that the first issue is deleted.
+
+
+# Negative Test examples are below write test process steps for each below test case
+
+## Create issue without a title name 
+		Navigate to issue page URL  IssueUrl  
+		Click New item 
+		Leave title name empty  Empty 
+		Input issue description  Issue_Description 
+		Assign yourself  Assignee
+		Input issue type  Issue_Type
+		Click create issue
+		Verify if title name is required  
+			Note: It is not possible to create an issue without a title name. If you leave it empty, it states that "A title is required"

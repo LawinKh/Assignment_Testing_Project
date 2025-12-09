@@ -1,0 +1,107 @@
+
+#******************** Settings ************************
+
+*** Settings ***
+
+# TODO: Write Dcocumentation e.g. Project Test scenario. CRUD Operation: Create, Read, Update, Delete
+
+Documentation	
+
+# TODO: Write Precondition, Postcondition, Tags
+
+Pre Condition Open Browser, User must be logged in on GitLab	 
+Post Condition User must log out of GitLab, Close All Browser
+Tags Create_Project Blank_Project GitLab_Project 
+
+#******************* Common Variables ********************
+
+*** Variables ***
+
+# NOTE: Please Remove your login credential before uploading Assignments
+
+# TODO: Write Project creation field variables
+
+CreateProjectUrl = https://gitlab.com/projects/new
+BlankProjectUrl = https://gitlab.com/projects/new#blank_project
+TemplateProjectUrl = https://gitlab.com/projects/new#create_from_template
+Project_Name = Software Testing
+Template_Project_Name = Testing Template project
+Empty =
+Username = LKL-CPU
+ProjectSlug = software-testing
+TemplateProjectSlug = testing-template-project
+Updated_Project_Name = updated-testing-template-project
+Project_Description = This is a test project for software testing
+Visibility_Level = Private
+
+#******************** Test Cases *************************
+
+*** Test Case ***
+
+# TODO: Write Positive and Negative Test Cases and Test Process steps
+
+# Positive Test examples are below write test process steps for each below test case
+
+## Create Blank Project
+    Navigate To Project Page  CreateProjectUrl
+    Click On Create Blank Project Tab  BlankProjectUrl
+    Input Project Name  Project_Name
+	Input User into Project URL  Username  
+	Input ProjectSlug  ProjectSlug  
+	Keep the "Initialize repository with a README" check marked as on i.e. Creates a README file
+    Select Visibility Level  Visibility_Level
+    Click Create project  
+    Verify Message Should Show "Project 'Software Testing' was successfully created."
+
+## Create template project 
+    Navigate To Project Page  CreateProjectUrl
+    Click On Create From Template Tab  TemplateProjectUrl
+    Select A Template
+    Input Project Name  Template_Project_Name
+	Input User into Project URL  Username
+    Input Project Description  Project_Description
+    Select Visibility Level  Visibility_Level
+    Submit Create Project
+    Verify Message of project template being successfully created 
+		Note: Project tempate was successfully created. 
+
+
+## Update name of template project
+	Navigate to project template Template_Project_Name
+	Navigate To Template Project Settings by clicking the three dots near the fork 
+    Click On General Settings
+    Click On Expand Advanced Settings
+    Clear Project Name Field 
+    Input New Project Name Updated_Project_Name
+    Click on Save Changes 
+    Verify Message Should Show Project 'Project 'updated-testing-template-project' was successfully updated.'
+
+## Delete template project
+	Navigate To Updated Template Project Settings
+    Click On General Settings
+    Click On Expand Advanced Settings
+    Scroll To Delete Project Section
+    Click On Delete Project Button
+    Confirm Project Name In Popup  Updated_Project_Name
+    Click Confirm Delete Button
+    Verify Message Should Show Project deletion. 
+		Note message shown was following: 
+		"This project is pending deletion, and will be deleted on 2026-01-08. Repository and other project resources are read-only."
+
+# Negative Test examples are below write test process steps for each below test case
+
+## Create a blank project with the previous same name
+	Navigate To Project Page  CreateProjectUrl
+    Click On Create Blank Project Tab  BlankProjectUrl
+    Input Project Name  Project_Name
+	Input ProjectSlug  ProjectSlug
+    Select Visibility Level  Visibility_Level
+    Click Create Project
+    Verify Error Message Should Show Project path has already been taken
+	Note: The following error message was shown below: 
+
+	"The form contains the following errors:
+	Project namespace name has already been taken
+	Name has already been taken
+	Path has already been taken"
+
